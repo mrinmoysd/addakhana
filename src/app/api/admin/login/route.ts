@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import { signAdminToken, setAuthCookie } from "@/lib/auth";
 import { AdminLoginSchema } from "@/lib/schemas";
-import { loginRatelimit } from "@/lib/ratelimit";
+import { getLoginRatelimit } from "@/lib/ratelimit";
 
 function getClientIp(req: NextRequest): string {
   return (
@@ -13,10 +13,13 @@ function getClientIp(req: NextRequest): string {
 }
 
 export async function POST(req: NextRequest) {
-  const ip = getClientIp(req);
-  const { success: withinLimit } = await loginRatelimit.limit(ip);
-  if (!withinLimit) {
-    return NextResponse.json({ success: false, error: "RATE_LIMITED" }, { status: 429 });
+  const rl = getLoginRatelimit();
+  if (rl) {
+    const ip = getClientIp(req);
+    const { success: withinLimit } = await rl.limit(ip);
+    if (!withinLimit) {
+      return NextResponse.json({ success: false, error: "RATE_LIMITED" }, { status: 429 });
+    }
   }
 
   const body = await req.json().catch(() => null);

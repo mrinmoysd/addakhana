@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { customAlphabet } from "nanoid";
 import { prisma } from "@/lib/prisma";
 import { RegisterSchema } from "@/lib/schemas";
-import { registerRatelimit } from "@/lib/ratelimit";
+import { getRegisterRatelimit } from "@/lib/ratelimit";
 
 const nanoid = customAlphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 6);
 
@@ -15,14 +15,17 @@ function getClientIp(req: NextRequest): string {
 }
 
 export async function POST(req: NextRequest) {
-  // ── Rate limiting ──────────────────────────────────────────────────────────
-  const ip = getClientIp(req);
-  const { success: withinLimit } = await registerRatelimit.limit(ip);
-  if (!withinLimit) {
-    return NextResponse.json(
-      { success: false, error: "RATE_LIMITED" },
-      { status: 429 }
-    );
+  // ── Rate limiting (skipped if Upstash not configured) ─────────────────────
+  const rl = getRegisterRatelimit();
+  if (rl) {
+    const ip = getClientIp(req);
+    const { success: withinLimit } = await rl.limit(ip);
+    if (!withinLimit) {
+      return NextResponse.json(
+        { success: false, error: "RATE_LIMITED" },
+        { status: 429 }
+      );
+    }
   }
 
   // ── Parse + validate body ──────────────────────────────────────────────────
