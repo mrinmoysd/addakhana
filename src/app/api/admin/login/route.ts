@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import { signAdminToken, setAuthCookie } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 import { AdminLoginSchema } from "@/lib/schemas";
 import { getLoginRatelimit } from "@/lib/ratelimit";
 
@@ -29,22 +30,28 @@ export async function POST(req: NextRequest) {
   }
 
   const { username, password } = parsed.data;
-  const expectedUsername = process.env.ADMIN_USERNAME;
-  const expectedHash = process.env.ADMIN_PASSWORD_HASH;
 
-  if (!expectedUsername || !expectedHash) {
-    console.error("Admin credentials not configured in environment");
-    return NextResponse.json({ success: false, error: "INTERNAL_ERROR" }, { status: 500 });
+  const admin = await prisma.adminUser.findUnique({
+    where: { username },
+  });
+
+  if (!admin) {
+    return NextResponse.json(
+      { success: false, error: "INVALID_CREDENTIALS" },
+      { status: 401 }
+    );
   }
 
-  const usernameMatch = username === expectedUsername;
-  const passwordMatch = await bcrypt.compare(password, expectedHash);
+  const passwordMatch = await bcrypt.compare(password, admin.password_hash);
 
-  if (!usernameMatch || !passwordMatch) {
-    return NextResponse.json({ success: false, error: "INVALID_CREDENTIALS" }, { status: 401 });
+  if (!passwordMatch) {
+    return NextResponse.json(
+      { success: false, error: "INVALID_CREDENTIALS" },
+      { status: 401 }
+    );
   }
 
-  const token = await signAdminToken({ sub: "admin", username: expectedUsername });
+  const token = await signAdminToken({ sub: "admin", username: admin.username });
   const res = NextResponse.json({ success: true }, { status: 200 });
   setAuthCookie(res, token);
   return res;
