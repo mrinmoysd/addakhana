@@ -1,6 +1,8 @@
 import QRCode from "qrcode";
 
-const QR_URL = "https://addakhana.in/promo";
+function toPromoHint(promoUrl: string): string {
+  return promoUrl.replace(/^https?:\/\//, "");
+}
 
 // Card spec:
 // - 15cm × 15cm at 96dpi screen = 567 × 567px viewBox
@@ -27,9 +29,11 @@ const QR_SIZE = QR_FRAME_SIZE - QR_PADDING * 2; // 371px
  *   "Scan for your discount!"
  *   URL hint
  */
-export async function generateQRCardSVG(): Promise<string> {
+export async function generateQRCardSVG(
+  promoUrl: string
+): Promise<string> {
   // Generate QR as a raw SVG path string (module list)
-  const qrSvgString = await QRCode.toString(QR_URL, {
+  const qrSvgString = await QRCode.toString(promoUrl, {
     type: "svg",
     errorCorrectionLevel: "M",
     margin: 0, // we control quiet zone via padding
@@ -37,10 +41,21 @@ export async function generateQRCardSVG(): Promise<string> {
     width: QR_SIZE,
   });
 
-  // Extract the inner <path> / <rect> elements from the generated SVG
-  // qrcode produces: <svg ...><path.../></svg>
+  // Extract the inner elements from the generated SVG.
+  // IMPORTANT: `qrcode`'s SVG relies on scaling from its own viewBox (commonly `0 0 25 25`)
+  // into the requested `width/height`. Since we embed the inner elements into *our*
+  // branded card SVG, we must re-apply that scaling.
   const innerMatch = qrSvgString.match(/<svg[^>]*>([\s\S]*)<\/svg>/);
   const qrInner = innerMatch ? innerMatch[1] : "";
+
+  const viewBoxMatch = qrSvgString.match(/viewBox="([^"]+)"/);
+  const viewBoxParts = viewBoxMatch?.[1]
+    .split(/\s+/)
+    .map((v) => parseFloat(v));
+  const vbW = viewBoxParts?.[2] ?? 25;
+  const vbH = viewBoxParts?.[3] ?? 25;
+  const scaleX = vbW ? QR_SIZE / vbW : 1;
+  const scaleY = vbH ? QR_SIZE / vbH : 1;
 
   // Position the QR inner elements within the white frame
   const qrOffsetX = QR_FRAME_X + QR_PADDING;
@@ -90,7 +105,7 @@ export async function generateQRCardSVG(): Promise<string> {
   />
 
   <!-- QR code modules (translated into frame) -->
-  <g transform="translate(${qrOffsetX}, ${qrOffsetY})">
+  <g transform="translate(${qrOffsetX}, ${qrOffsetY}) scale(${scaleX}, ${scaleY})">
     ${qrInner}
   </g>
 
@@ -114,7 +129,7 @@ export async function generateQRCardSVG(): Promise<string> {
     font-weight="400"
     font-size="15"
     fill="rgba(255,255,255,0.75)"
-  >addakhana.in/promo</text>
+  >${toPromoHint(promoUrl)}</text>
 </svg>`;
 
   return svg;
@@ -124,9 +139,9 @@ export async function generateQRCardSVG(): Promise<string> {
  * Converts the branded SVG card to a PNG buffer at 300 dpi.
  * 15cm × 15cm at 300dpi = 1772 × 1772 px.
  */
-export async function generateQRCardPNG(): Promise<Buffer> {
+export async function generateQRCardPNG(promoUrl: string): Promise<Buffer> {
   const sharp = (await import("sharp")).default;
-  const svg = await generateQRCardSVG();
+  const svg = await generateQRCardSVG(promoUrl);
   const PRINT_PX = 1772; // 15cm at 300dpi
 
   return sharp(Buffer.from(svg))

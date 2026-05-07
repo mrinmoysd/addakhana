@@ -21,6 +21,14 @@ export default function QRPage() {
 
   return (
     <div className="max-w-xl">
+      <style jsx global>{`
+        /* The injected SVG uses fixed width/height; make it fit the preview box. */
+        .qr-preview svg {
+          width: 100% !important;
+          height: 100% !important;
+          display: block;
+        }
+      `}</style>
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-medium text-charcoal">QR Code</h1>
@@ -46,7 +54,7 @@ export default function QRPage() {
           )}
           {svgContent && !loading && (
             <div
-              className="w-72 h-72 rounded-xl overflow-hidden shadow-md"
+              className="w-72 h-72 rounded-xl overflow-hidden shadow-md qr-preview"
               dangerouslySetInnerHTML={{ __html: svgContent }}
             />
           )}
