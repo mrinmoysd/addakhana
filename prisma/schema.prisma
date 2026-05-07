@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CouponStatus {
+  active
+  used
+  expired
+}
+
+// ─── campaigns ────────────────────────────────────────────────────────────────
+model Campaign {
+  id              Int       @id @default(autoincrement())
+  target_count    Int       @default(500)
+  target_avg_pct  Int       @default(10)
+  is_active       Boolean   @default(true)
+  started_at      DateTime  @default(now())
+  ended_at        DateTime?
+
+  customers     Customer[]
+  discount_pool DiscountPool[]
+
+  @@map("campaigns")
+}
+
+// ─── customers ────────────────────────────────────────────────────────────────
+model Customer {
+  id            String       @id @default(uuid()) @db.Uuid
+  full_name     String       @db.VarChar(100)
+  mobile        String       @unique @db.VarChar(15)
+  email         String?      @db.VarChar(150)
+  promo_code    String       @unique @db.VarChar(20)
+  discount_pct  Int          @db.SmallInt
+  coupon_status CouponStatus @default(active)
+  campaign_id   Int
+  registered_at DateTime     @default(now())
+  updated_at    DateTime     @updatedAt
+
+  campaign      Campaign      @relation(fields: [campaign_id], references: [id])
+  discount_slot DiscountPool?
+
+  @@map("customers")
+}
+
+// ─── discount_pool ────────────────────────────────────────────────────────────
+model DiscountPool {
+  id             Int      @id @default(autoincrement())
+  campaign_id    Int
+  discount_value Int      @db.SmallInt
+  is_assigned    Boolean  @default(false)
+  assigned_to    String?  @unique @db.Uuid
+
+  campaign   Campaign  @relation(fields: [campaign_id], references: [id])
+  customer   Customer? @relation(fields: [assigned_to], references: [id])
+
+  @@map("discount_pool")
+}
+
+// ─── admin_users ──────────────────────────────────────────────────────────────
+model AdminUser {
+  id            String   @id @default(uuid()) @db.Uuid
+  username      String   @unique @db.VarChar(50)
+  password_hash String
+  created_at    DateTime @default(now())
+
+  @@map("admin_users")
+}
