@@ -131,7 +131,8 @@ try {
   if (existingCampaign.rows.length > 0) {
     console.log(`✓ Active campaign already exists (id=${existingCampaign.rows[0].id}) — skipping campaign seed`);
     console.log("  Use the /admin/campaign page to reset if needed.");
-    return;
+    await client.end();
+    process.exit(0);
   }
 
   // ── 4. Generate discount pool ───────────────────────────────────────────────
@@ -157,7 +158,7 @@ try {
     const values = chunk.map((v, j) => `($${j * 2 + 1}, $${j * 2 + 2})`).join(", ");
     const params = chunk.flatMap((v) => [campaignId, v]);
     await client.query(
-      `INSERT INTO discount_pool (campaign_id, discount_value, is_assigned) VALUES ${values}`,
+      `INSERT INTO discount_pool (campaign_id, discount_value) VALUES ${values}`,
       params
     );
   }

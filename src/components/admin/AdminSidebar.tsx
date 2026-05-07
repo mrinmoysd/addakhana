@@ -66,7 +66,7 @@ const NAV = [
   },
 ];
 
-export default function AdminSidebar() {
+export default function AdminSidebar({ onClose }: { onClose?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -77,12 +77,26 @@ export default function AdminSidebar() {
   }
 
   return (
-    <aside className="w-56 shrink-0 bg-charcoal text-white flex flex-col min-h-screen">
-      <div className="px-5 py-5 border-b border-white/10">
-        <Logo size={32} className="[&_span]:text-white" />
-        <p className="mt-1 text-[10px] font-medium uppercase tracking-widest text-white/40">
-          Admin Panel
-        </p>
+    <aside className="w-56 shrink-0 bg-charcoal text-white flex flex-col h-full min-h-screen">
+      <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <Logo size={32} className="[&_span]:text-white" />
+          <p className="mt-1 text-[10px] font-medium uppercase tracking-widest text-white/40">
+            Admin Panel
+          </p>
+        </div>
+        {/* Close button — mobile only */}
+        {onClose && (
+          <button
+            onClick={onClose}
+            className="lg:hidden p-1.5 rounded-lg hover:bg-white/10 transition text-white/60 hover:text-white"
+            aria-label="Close menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+          </button>
+        )}
       </div>
 
       <nav className="flex-1 px-3 py-4 space-y-1">
@@ -95,6 +109,7 @@ export default function AdminSidebar() {
             <Link
               key={href}
               href={href}
+              onClick={onClose}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition
                 ${active
                   ? "bg-saffron text-white"

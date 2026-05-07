@@ -25,17 +25,20 @@ export async function GET(req: NextRequest) {
     orderBy: { registered_at: "asc" },
     select: {
       full_name: true, mobile: true, email: true,
+      date_of_birth: true, anniversary_date: true,
       promo_code: true, discount_pct: true, coupon_status: true,
       registered_at: true, campaign_id: true,
     },
   });
 
-  const header = "Full Name,Mobile,Email,Promo Code,Discount %,Status,Registered At,Campaign ID";
+  const header = "Full Name,Mobile,Email,Date of Birth,Anniversary Date,Promo Code,Discount %,Status,Registered At,Campaign ID";
   const rows = customers.map((c) =>
     [
       escapeCsv(c.full_name),
       escapeCsv(c.mobile),
       escapeCsv(c.email),
+      c.date_of_birth ? c.date_of_birth.toISOString().split("T")[0] : "",
+      c.anniversary_date ? c.anniversary_date.toISOString().split("T")[0] : "",
       escapeCsv(c.promo_code),
       c.discount_pct,
       c.coupon_status,

@@ -144,6 +144,48 @@ export default function PromoPage() {
             )}
           </div>
 
+          {/* Date of Birth */}
+          <div>
+            <label htmlFor="date_of_birth" className="block text-xs font-medium text-mid uppercase tracking-wide mb-1.5">
+              Date of Birth <span className="text-saffron">*</span>
+            </label>
+            <input
+              id="date_of_birth"
+              type="date"
+              max={new Date().toISOString().split("T")[0]}
+              min="1924-01-01"
+              className={`w-full px-4 py-3 rounded-xl border text-charcoal bg-white text-sm focus:outline-none focus:ring-2 transition
+                ${errors.date_of_birth
+                  ? "border-saffron ring-saffron/20"
+                  : "border-border focus:border-saffron focus:ring-saffron/20"}`}
+              {...register("date_of_birth")}
+            />
+            {errors.date_of_birth && (
+              <p role="alert" className="mt-1.5 text-xs text-saffron">{errors.date_of_birth.message}</p>
+            )}
+          </div>
+
+          {/* Anniversary Date (optional) */}
+          <div>
+            <label htmlFor="anniversary_date" className="block text-xs font-medium text-mid uppercase tracking-wide mb-1.5">
+              Anniversary Date <span className="text-mid font-normal normal-case">(optional)</span>
+            </label>
+            <input
+              id="anniversary_date"
+              type="date"
+              max={new Date().toISOString().split("T")[0]}
+              min="1900-01-01"
+              className={`w-full px-4 py-3 rounded-xl border text-charcoal bg-white text-sm focus:outline-none focus:ring-2 transition
+                ${errors.anniversary_date
+                  ? "border-saffron ring-saffron/20"
+                  : "border-border focus:border-saffron focus:ring-saffron/20"}`}
+              {...register("anniversary_date")}
+            />
+            {errors.anniversary_date && (
+              <p role="alert" className="mt-1.5 text-xs text-saffron">{errors.anniversary_date.message}</p>
+            )}
+          </div>
+
           {/* Email (optional) */}
           <div>
             <label htmlFor="email" className="block text-xs font-medium text-mid uppercase tracking-wide mb-1.5">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AdminSidebar from "@/components/admin/AdminSidebar";
+import AdminLayoutShell from "@/components/admin/AdminLayoutShell";
 
 export const metadata: Metadata = {
   title: "Addakhana Admin",
@@ -7,12 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="min-h-screen flex bg-[#F7F4F1]">
-      <AdminSidebar />
-      <main className="flex-1 min-w-0 p-6 lg:p-8 overflow-auto">
-        {children}
-      </main>
-    </div>
-  );
+  return <AdminLayoutShell>{children}</AdminLayoutShell>;
 }

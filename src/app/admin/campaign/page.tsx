@@ -188,7 +188,13 @@ export default function CampaignPage() {
   }
 
   if (loading) {
-    return <div className="py-20 text-center text-mid text-sm">Loading…</div>;
+    return (
+      <div className="max-w-xl animate-pulse space-y-4">
+        <div className="h-7 w-36 bg-border rounded-xl" />
+        <div className="h-24 bg-white border border-border rounded-2xl" />
+        <div className="h-64 bg-white border border-border rounded-2xl" />
+      </div>
+    );
   }
 
   const hasCampaign = status?.campaign != null;

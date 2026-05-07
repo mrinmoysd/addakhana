@@ -15,6 +15,7 @@ export async function GET(
     where: { id },
     select: {
       id: true, full_name: true, mobile: true, email: true,
+      date_of_birth: true, anniversary_date: true,
       promo_code: true, discount_pct: true, coupon_status: true,
       campaign_id: true, registered_at: true, updated_at: true,
     },

@@ -39,7 +39,17 @@ export default function AnalyticsPage() {
   }, []);
 
   if (loading) {
-    return <div className="py-20 text-center text-mid text-sm">Loading…</div>;
+    return (
+      <div className="animate-pulse space-y-4">
+        <div className="h-7 w-36 bg-border rounded-xl" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="h-24 bg-white border border-border rounded-2xl" />
+          ))}
+        </div>
+        <div className="h-80 bg-white border border-border rounded-2xl" />
+      </div>
+    );
   }
 
   if (!data || data.total_customers === 0) {
@@ -62,7 +72,7 @@ export default function AnalyticsPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-6">
         <h1 className="text-2xl font-medium text-charcoal">Analytics</h1>
         <span className="text-xs text-mid">
           Target avg: {data.target_avg_pct}% · Actual avg: {data.avg_discount}%

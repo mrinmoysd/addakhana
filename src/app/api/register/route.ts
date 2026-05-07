@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { full_name, mobile, email } = parsed.data;
+  const { full_name, mobile, email, date_of_birth, anniversary_date } = parsed.data;
 
   // ── Duplicate mobile check ─────────────────────────────────────────────────
   const existing = await prisma.customer.findUnique({
@@ -137,6 +137,11 @@ export async function POST(req: NextRequest) {
           full_name,
           mobile,
           email: email || null,
+          date_of_birth: new Date(date_of_birth + "T00:00:00Z"),
+          anniversary_date:
+            anniversary_date && anniversary_date !== ""
+              ? new Date(anniversary_date + "T00:00:00Z")
+              : null,
           promo_code,
           discount_pct: slot.discount_value,
           campaign_id: campaign.id,

@@ -8,7 +8,7 @@ export default function CustomersPage() {
         <h1 className="text-2xl font-medium text-charcoal">Customers</h1>
         <a
           href="/api/admin/export/csv"
-          className="px-4 py-2 rounded-xl bg-forest text-white text-sm font-medium hover:opacity-90 transition"
+          className="px-4 py-2 rounded-xl bg-forest text-white text-sm font-medium hover:opacity-90 transition shrink-0"
         >
           Export CSV
         </a>

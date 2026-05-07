@@ -6,6 +6,7 @@ import Link from "next/link";
 
 type Customer = {
   id: string; full_name: string; mobile: string; email: string | null;
+  date_of_birth: string | null; anniversary_date: string | null;
   promo_code: string; discount_pct: number; coupon_status: string;
   campaign_id: number; registered_at: string; updated_at: string;
 };
@@ -133,6 +134,20 @@ export default function CustomerDetailPage() {
           <span className="font-mono text-xs bg-gold-light border border-gold/30 px-2 py-0.5 rounded">
             {customer.promo_code}
           </span>
+        </Field>
+        <Field label="Date of Birth">
+          <p className="text-sm text-charcoal">
+            {customer.date_of_birth
+              ? new Date(customer.date_of_birth).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
+              : <span className="text-mid italic">Not provided</span>}
+          </p>
+        </Field>
+        <Field label="Anniversary">
+          <p className="text-sm text-charcoal">
+            {customer.anniversary_date
+              ? new Date(customer.anniversary_date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
+              : <span className="text-mid italic">Not provided</span>}
+          </p>
         </Field>
         <Field label="Discount">
           <p className="text-saffron font-medium text-sm">{customer.discount_pct}%</p>
