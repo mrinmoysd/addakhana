@@ -1,8 +1,9 @@
-const ADDRESS = "State Highway 6, Shashpur, Kalna, West Bengal 713409";
+const ADDRESS = "State Highway 6, bundebaj, Kalna (Opposite Preyoshi Petrol Pump), West Bengal 713409";
 const MAPS_EMBED_URL =
-  "https://maps.google.com/maps?q=State+Highway+6,+Shashpur,+Kalna,+West+Bengal+713409&output=embed";
+  "https://maps.google.com/maps?q=Purba,+near+JAL+COL,+SAHAPUR,+Kalna,+Guptipara,+West+Bengal+712512&output=embed";
+
 const DIRECTIONS_URL =
-  "https://maps.google.com/?q=State+Highway+6,+Shashpur,+Kalna,+West+Bengal+713409";
+  "https://maps.google.com/?q=Purba,+near+JAL+COL,+SAHAPUR,+Kalna,+Guptipara,+West+Bengal+712512";
 
 const HOURS = [
   { days: "Monday – Friday", time: "12:00 PM – 9:00 PM" },

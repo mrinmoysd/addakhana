@@ -143,7 +143,7 @@ export async function generateQRCardSVG(promoUrl: string): Promise<string> {
         text-anchor="middle"
         font-family="Inter, Arial, sans-serif"
         font-weight="400" font-size="16" letter-spacing="1"
-        fill="rgba(255,255,255,0.80)">Street Food · Kalna, West Bengal</text>
+        fill="rgba(255,255,255,0.80)">Street Food · Bundebaj Kalna, West Bengal</text>
 
   <!-- Divider -->
   <line x1="140" y1="${DIVIDER_Y}" x2="${CARD_SIZE - 140}" y2="${DIVIDER_Y}"

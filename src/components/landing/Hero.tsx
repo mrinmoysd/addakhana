@@ -11,7 +11,7 @@ export default function Hero() {
           </div>
 
           <p className="text-xs font-medium uppercase tracking-widest text-white/70 mb-3">
-            Street Food Truck · Kalna, West Bengal
+            Street Food Truck · Bundebaj Kalna, West Bengal
           </p>
           <h1 className="text-4xl sm:text-5xl font-medium leading-tight mb-4">
             Where food<br />meets <span className="text-gold">adda.</span>

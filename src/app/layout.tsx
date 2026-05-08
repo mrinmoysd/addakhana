@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Addakhana — Street Food Truck | Kalna, West Bengal",
+  title: "Addakhana — Food | Bundebaj Kalna, West Bengal",
   description:
     "Where food meets adda. Your neighbourhood street food stop in Kalna. Scan our QR code to claim your exclusive discount!",
   keywords: ["street food", "Kalna", "West Bengal", "food truck", "Bengali food"],

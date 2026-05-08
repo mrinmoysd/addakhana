@@ -1,7 +1,7 @@
 import Logo from "@/components/Logo";
 
 const DIRECTIONS_URL =
-  "https://maps.google.com/?q=State+Highway+6,+Shashpur,+Kalna,+West+Bengal+713409";
+  "https://maps.google.com/?q=Purba,+near+JAL+COL,+SAHAPUR,+Kalna,+Guptipara,+West+Bengal+712512";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -40,7 +40,7 @@ export default function Footer() {
           <div>
             <p className="text-xs font-medium uppercase tracking-widest text-white/40 mb-3">Visit Us</p>
             <address className="not-italic space-y-2 text-white/60">
-              <p>State Highway 6, Shashpur<br />Kalna, West Bengal 713409</p>
+              <p>State Highway 6, Bundebaj<br />Kalna, West Bengal 713409</p>
               <p className="mt-3">
                 <span className="text-xs font-medium uppercase tracking-wide text-white/40 block mb-1">Hours</span>
                 Mon–Fri: 12pm – 9pm<br />

@@ -56,7 +56,7 @@ export default function SuccessContent() {
         <h2 className="text-sm font-medium text-charcoal mb-3">How to redeem</h2>
         <ol className="space-y-2 text-sm text-mid list-none">
           {[
-            "Visit the Addakhana truck at SH6, Shashpur, Kalna.",
+            "Visit the Addakhana Bundebaj, Kalna (Opposite Preyoshi Petrol Pump).",
             `Tell our team your code: ${code}`,
             `Get ${discount}% off your total bill — enjoy your meal!`,
           ].map((step, i) => (
